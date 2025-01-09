@@ -58,6 +58,8 @@ Name: 6, dtype: object
 ```
 > 返回的結果是一個指定索引的資料，包含所有欄位的，資料型態轉為 Series。
 
+> 重複索引值會一併顯示，並且維持 Dataframe。
+
 ### 選擇單一行和單一列
 `print(df.loc[1, 'Name'])` 
 ```
