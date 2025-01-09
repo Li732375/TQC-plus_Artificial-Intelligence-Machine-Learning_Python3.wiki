@@ -26,7 +26,7 @@ print(df[:-1])
 
 df.loc[8] = ['kali', 5, 6]
 df.loc[-1] = ['Fick', 46, 3]
-df.loc[6] = ['stanly', 96, 7]
+df.loc[6] = ['stanley', 64, 7]
 
 print(df)
 ```
@@ -44,7 +44,7 @@ print(df)
  2  Charlie   35      4
  8     kali    5      6
 -1     Fick   46      3
- 6   stanly   96      7
+ 6   stanley   64      7
 ```
 
 ## 重複索引值
@@ -60,7 +60,7 @@ print(df)
  2  Charlie   35      4
  8     kali    5      6
 -1     Fick   46      3
- 6     jack    9      4 # <= stanly   96      7
+ 6     jack    9      4 # <= stanley   64      7 (哭 ~~~ 阿 ~
 ```
 
 ## 搜尋資料
@@ -114,23 +114,23 @@ Bob
 
 ## 以下寫法皆報錯
 `print(df.loc['Name'])`
-> KeyError: 'Name' => 視為索引，所以找不到
+> KeyError: 'Name' => 沒有索引名稱叫 'Name'
 
 `print(df['Name', 'Age']) `
-> KeyError: ('Name', 'Age') => 沒有欄位名稱叫 '('Name', 'Age')'
+> KeyError: ('Name', 'Age') => 沒有索引名稱叫 '('Name', 'Age')'
 
 `print(df.loc[['Name', 'Age']])`
-> KeyError: "None of [Index(['Name', 'Age'], dtype='object')] are in the [index]" => 視為索引，所以找不到
+> KeyError: "None of [Index(['Name', 'Age'], dtype='object')] are in the [index]" => ['Name', 'Age'] 皆與索引不匹配
 
 `print(df.loc['Name', 'Age'])`
-> KeyError: 'Name' => 視為索引，所以找不到
+> KeyError: 'Name' => 沒有索引名稱叫 'Name'
 
 ## 結論：
 
 1. loc 在 **搜尋** 指定資料時，僅有以下用法:
-   - loc[指定資料索引]
-   - loc[指定資料索引、索引區間 (silce)或 :, 指定欄位名稱或 :]
-   > 找不到指定資料索引時，報錯：'KeyError: 資料索引'
+   - loc[指定已存在的資料索引]
+   - loc[指定已存在的資料索引、索引區間 (silce)或 :, 指定欄位名稱或 :]
+   > 找不到指定資料索引時，會導致報錯：'KeyError: 指定資料索引'
 
-2. loc[資料索引] 僅限用於 **新增** 資料時，作為新資料指定索引值
-3. 新增資料後，預設並不會主動進行排序，會依據輸入順序往下方延伸。
+2. loc[不存在的資料索引] 僅限用於 **新增** 資料時，作為新資料指定索引值，若為 loc[存在的資料索引]，則會取代同索引的資料。
+3. 新增資料後，預設並不會主動進行排序，會依據輸入順序往下延伸。
