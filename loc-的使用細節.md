@@ -47,18 +47,32 @@ print(df)
  6   stanly   96      7
 ```
 
+## 重複索引值
+```
+df.loc[6] = ['jack', 9, 4]
+print(df)
+```
+> 若新增時有重複的索引值，後者會取代前者
+```
+       Name  Age  Level
+ 0    Alice   25      1
+ 1      Bob   30      3
+ 2  Charlie   35      4
+ 8     kali    5      6
+-1     Fick   46      3
+ 6     jack    9      4 # <= stanly   96      7
+```
+
 ## 搜尋資料
 ### 選擇單一列
 `print(df.loc[6])`
 ```
-Name     stanly
-Age          96
-Level         7
+Name     jack
+Age         9
+Level       4
 Name: 6, dtype: object
 ```
 > 返回的結果是一個指定索引的資料，包含所有欄位的，資料型態轉為 Series。
-
-> 重複索引值會一併顯示，並且維持 Dataframe。
 
 ### 選擇單一行和單一列
 `print(df.loc[1, 'Name'])` 
@@ -85,7 +99,7 @@ Bob
  2  Charlie   35
  8     kali    5
 -1     Fick   46
- 6   stanly   96
+ 6     jack    9
 ```
 
 ## 以下寫法皆報錯
