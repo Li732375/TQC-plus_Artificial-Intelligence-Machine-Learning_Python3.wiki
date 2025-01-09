@@ -3,7 +3,7 @@
 2. `df.loc[row_labels, column_labels]`
 - row_labels: 指定要選擇的列、索引（第幾筆資料），可以是單個、列表或區間 (silce)。
 - column_labels: 指定要選擇的行（欄位），可以是單個、列表或區間 (silce)。
-> 由於並非所有表格的索引皆採用整數序列，有時可能是用時間日期、編碼作索引，索引之間 **可以重複索引值**，若想直接以整數序列捕捉，就得用 **iloc** 了。
+> 由於並非所有表格的索引皆採用整數序列，有時可能是用時間日期、編碼作索引，索引之間 **可以重複索引值**，若想直接以整數順序取值，就得用 **iloc** 了。
 
 ## 範例的 DataFrame
 ```
@@ -89,7 +89,17 @@ Bob
  8  kali    5
 ```
 
-## 指定多個欄位
+### 指定條件形式
+`print(df.loc[df[df.index % 2 == 0].index, ['Level', 'Name']])`
+```
+   Level     Name
+0      1    Alice
+2      4  Charlie
+8      6     kali
+6      4     jack
+```
+
+## 單純指定多個欄位
 `print(df[['Name', 'Age']])`
 > 不需要 loc
 ```
@@ -114,7 +124,7 @@ Bob
 
 `print(df.loc['Name', 'Age'])`
 > KeyError: 'Name' => 視為索引，所以找不到
-```
+
 ## 結論：
 
 1. loc 在 **搜尋** 指定資料時，僅有以下用法:
