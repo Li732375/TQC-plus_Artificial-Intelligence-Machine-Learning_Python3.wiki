@@ -4,7 +4,7 @@
 - row_labels: 指定要選擇的列、索引（第幾筆資料），可以是單個、列表或區間 (silce)。
 - column_labels: 指定要選擇的行（欄位），可以是單個、列表或區間 (silce)。
 
-## 建立一個初始的 DataFrame
+## 範例的 DataFrame
 ```
 import pandas as pd
 
