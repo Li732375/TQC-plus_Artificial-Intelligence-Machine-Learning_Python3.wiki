@@ -1,4 +1,6 @@
 # 如何練習
+由於考場電腦作為上課用途，時常安裝一堆東西，導致執行卡頓。因此模擬考採用虛擬機建立 Win10 系統，在置入官方公告執行的 Anaconda 2020.2 安裝，開啟 Spyder 練習，連當機與執行緩慢的效果都唯妙唯肖（氣 ~ 777777
+> 電腦受不了的不要勉強嘿
 
 ## 抽題小幫手
 於 Spyder 開啟 [Random_Q3.py](https://github.com/Li732375/TQC-plus_Artificial-Intelligence-Machine-Learning_Python3/commit/83410c4c4659490eb51437061f23d71ae333c648)，**F5** 執行，就會顯示出本次抽選的題目，並同時產生一個檔案 **picker_state.pkl** （暫存紀錄檔，記錄過去抽選結果）。沒問題後 **Ctrl + L** 清空控制台畫面。
