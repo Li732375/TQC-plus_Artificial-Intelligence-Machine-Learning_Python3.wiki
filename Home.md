@@ -1,3 +1,5 @@
+# 如何練習
+
 ## 抽題小幫手
 於 Spyder 開啟 [Random_Q3.py](https://github.com/Li732375/TQC-plus_Artificial-Intelligence-Machine-Learning_Python3/commit/83410c4c4659490eb51437061f23d71ae333c648)，**F5** 執行，就會顯示出本次抽選的題目，並同時產生一個檔案 **picker_state.pkl** （暫存紀錄檔，記錄過去抽選結果）。沒問題後 **Ctrl + L** 清空控制台畫面。
 
